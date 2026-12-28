@@ -14,6 +14,16 @@
 > **[ProcWatch](https://github.com/HKFDBHZN/ProcWatch)** 提供 —— 独立仓库，可选安装。
 > 没装时桌面卡片只显示基础指标，添加需要后端的卡片时会提示去下载。
 
+## 下载（不用装 Node）
+
+到 **[Releases](https://github.com/HKFDBHZN/HitdesKardsFlash/releases/latest)** 下载 Windows x64 版：
+
+| 文件 | 怎么用 |
+|---|---|
+| `HitdesKardsFlash-1.8.3-win64.zip` | **绿色版**：解压到任意目录，双击 `HitdesKardsFlash.exe` |
+| `HitdesKardsFlash-1.8.3-portable.exe` | **单文件便携版**：双击即用（每次解到临时目录，配置存 `%LOCALAPPDATA%`） |
+| `HitdesKardsFlash-1.8.3-setup.exe` | **安装版**：装到 `%LOCALAPPDATA%\HitdesKardsFlash`，自动建桌面/开始菜单快捷方式 |
+
 ## 两个仓库
 
 | 仓库 | 作用 |

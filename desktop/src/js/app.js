@@ -1098,6 +1098,16 @@
   }
 
   /* ---------------- 添加卡片 / 卡片包 ---------------- */
+  /* 内置轻量数据源（electron/lite.js）只能出 system / history 两个分支；
+     其余卡片（磁盘、隧道、MCSM、硬件监控、健康…）要装 ProcWatch 后端才有数据。 */
+  const LITE_OK_TYPES = { gauge: 1, trend: 1, host: 1 };
+  const PROCWATCH_REPO = "https://github.com/HKFDBHZN/ProcWatch";
+
+  function isLiteOnly() {
+    const d = BRIDGE.dataOf(BRIDGE.primaryKey());
+    return !!(d && d.source === "hitdeskards-lite");
+  }
+
   function addCardOfType(def) {
     const size = def.defaultSize || [4, 4];
     const free = GRID.firstFree(size[0], size[1]);
@@ -1110,6 +1120,12 @@
     syncCards();
     closeModal();
     U.toast("已添加「" + def.name + "」");
+    // 需要 ProcWatch 才有数据的卡片：现在只有内置轻量源，提醒去装后端
+    if (!LITE_OK_TYPES[def.type] && isLiteOnly()) {
+      setTimeout(function () {
+        U.toast("「" + def.name + "」需要 ProcWatch 后端才有数据，下载见 " + PROCWATCH_REPO, "warn");
+      }, 900);
+    }
   }
 
   function openAddCard() {
