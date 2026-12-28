@@ -9,7 +9,7 @@
 - **开箱即用**：内置一个轻量数据源（CPU / 内存 / 主机信息），不装任何后端也能跑
 
 > 完整的监控数据（磁盘、隧道、MCSM、硬件温度、健康数据…）由配套后端
-> **[ProcWatch](https://github.com/hitdeskards/ProcWatch)** 提供 —— 独立仓库，可选安装。
+> **[ProcWatch](https://github.com/HKFDBHZN/ProcWatch)** 提供 —— 独立仓库，可选安装。
 > 没装时桌面卡片只显示基础指标，添加需要后端的卡片时会提示去下载。
 
 ## 两个仓库
@@ -17,7 +17,7 @@
 | 仓库 | 作用 |
 |---|---|
 | **HitdesKardsFlash**（本仓库） | 桌面外壳 + 卡片引擎 + 卡片包规范 |
-| [ProcWatch](https://github.com/hitdeskards/ProcWatch) | 后台常驻的数据服务（HTTP JSON），插件式扩展 |
+| [ProcWatch](https://github.com/HKFDBHZN/ProcWatch) | 后台常驻的数据服务（HTTP JSON），插件式扩展 |
 
 ## 快速开始
 
@@ -47,7 +47,7 @@ npm install                       # 只装 electron 一个依赖
 - 远程 ProcWatch：设置 → 数据源里填 `http://主机:8600`。
 
 **哪些卡片需要 ProcWatch**：`mcsm`、`disks`、`tunnels`、`mc-ports`、以及所有卡片包里的
-硬件 / 健康 / 磁盘 IO 卡片。添加时会提示，下载：[ProcWatch](https://github.com/hitdeskards/ProcWatch)。
+硬件 / 健康 / 磁盘 IO 卡片。添加时会提示，下载：[ProcWatch](https://github.com/HKFDBHZN/ProcWatch)。
 
 ## 卡片包（写自己的卡片）
 
