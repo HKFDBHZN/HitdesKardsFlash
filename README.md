@@ -2,6 +2,8 @@
 
 把监控数据以**卡片**的形式贴在 Windows 桌面上（Electron 外壳 + 声明式卡片引擎）。
 
+![桌面卡片](docs/screenshots/desktop.png)
+
 - 卡片自由摆放、可缩放、可多屏
 - 同一个格子可以摞多张卡（**堆叠**，滚轮切换）
 - `Alt+X` 从屏幕下沿滑出**收纳模式**面板
@@ -33,6 +35,15 @@ npm install                       # 只装 electron 一个依赖
 - `Alt+X` 收纳模式 · `Ctrl+Alt+R` 立即刷新 · 托盘图标里有全部菜单
 
 ## 数据从哪来
+
+```mermaid
+flowchart LR
+    card["卡片 (cardpack / cards.js)"] --> bridge["bridge.js 数据桥"]
+    bridge --> lite["内置轻量源<br/>127.0.0.1:8610"]
+    bridge --> pw["ProcWatch<br/>127.0.0.1:8600"]
+    bridge --> remote["远程 ProcWatch<br/>http://主机:8600"]
+    lite -. "本机有 ProcWatch 时自动转发" .-> pw
+```
 
 ```
 卡片  →  bridge（src/js/bridge.js）  →  数据源
