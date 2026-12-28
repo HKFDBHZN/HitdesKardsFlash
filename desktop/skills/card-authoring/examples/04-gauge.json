@@ -1,0 +1,31 @@
+{
+  "spec": "newtab-card-pack/2",
+  "name": "硬盘读写（活动时间 + 读取速度）",
+  "author": "diskio / ProcWatch 插件",
+  "cards": [
+    {
+      "type": "disk-io-ring",
+      "name": "硬盘读写",
+      "desc": "环形 = 硬盘活动时间占比（和任务管理器里的「活动时间」同口径），中间的大数字 = 实时读取速度",
+      "emoji": "💽",
+      "size": [4, 4],
+      "minSize": [2, 3],
+      "widget": "gauge",
+      "source": { "path": "diskio" },
+      "view": {
+        "ring": "total.active_pct",
+        "ringMax": 100,
+        "ringColor": { "by": "total.active_pct", "mode": "load" },
+        "value": "total.read_mbps",
+        "format": { "fn": "num", "decimals": 1 },
+        "unit": "MB/s",
+        "label": "读取速度",
+        "foot": [
+          "写 {total.write_mbps} MB/s",
+          "活动 {total.active_pct}%"
+        ],
+        "badge": "{host}"
+      }
+    }
+  ]
+}

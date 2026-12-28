@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>HitdesKardsFlash 收纳模式</title>
+<!-- 卡片样式复用桌面那套（.card / .card-head / .card-body …），外壳样式在 drawer.css -->
+<link rel="stylesheet" href="css/app.css" />
+<link rel="stylesheet" href="css/drawer.css" />
+<script src="js/shell-mode.js"></script>
+</head>
+<body data-nt-drawer="1">
+  <div class="dw-panel" id="panel">
+    <div class="dw-bg" id="bg"></div>
+    <div class="dw-veil" id="veil"></div>
+
+    <header class="dw-head">
+      <div class="dw-brand">
+        <span class="dw-dot" id="dot"></span>
+        <span>收纳模式</span>
+      </div>
+      <nav class="dw-tabs" id="tabs"></nav>
+      <div class="dw-tools">
+        <button class="dw-btn" id="btnAddCard" title="给当前收纳页加一张卡片（只在收纳模式可见）">＋ 卡片</button>
+        <button class="dw-btn" id="btnNewFolder" title="在当前页面新建一个文件夹">＋ 文件夹</button>
+        <button class="dw-btn" id="btnAddPage" title="新建一个只在收纳模式出现的收纳页">＋ 收纳页</button>
+        <button class="dw-btn dw-btn-icon" id="btnSettings" title="收纳模式设置">⚙</button>
+        <button class="dw-btn dw-btn-icon" id="btnClose" title="收回（Alt+X）">✕</button>
+      </div>
+    </header>
+
+    <main class="dw-body" id="body">
+      <section class="dw-sec">
+        <div class="dw-sec-head">
+          <span>快捷方式 / 文件</span>
+          <span class="dw-path" id="filesPath"></span>
+        </div>
+        <div class="dw-grid" id="filesGrid"></div>
+        <div class="dw-empty" id="filesEmpty" hidden>
+          把桌面上的快捷方式 / 文件 / 文件夹拖进来，就会收纳到这里（真实文件，双击就能开）
+        </div>
+      </section>
+
+      <section class="dw-sec">
+        <div class="dw-sec-head"><span id="cardsTitle">卡片</span></div>
+        <div class="dw-cards-grid" id="cardsGrid"></div>
+        <div class="dw-empty" id="cardsEmpty" hidden>这一页没有卡片</div>
+      </section>
+    </main>
+
+    <footer class="dw-foot">
+      <span>↑ ↓ / W S / 滚轮：换页面 · Esc：收回 · <span id="hotkeyTip">Alt+X</span>：收回</span>
+      <span class="dw-foot-page" id="pageNum"></span>
+    </footer>
+  </div>
+
+  <div class="dw-ctx" id="ctx" hidden></div>
+  <div class="dw-modal" id="modal" hidden>
+    <div class="dw-sheet" id="sheet"></div>
+  </div>
+  <div class="dw-drop" id="dropHint" hidden>松手就收纳到这里</div>
+  <div class="dw-toast" id="toast" hidden></div>
+
+  <script src="js/endpoints.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/bind.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/bridge.js"></script>
+  <script src="js/favicon.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/cardpack.js"></script>
+  <script src="js/cards-custom.js"></script>
+  <script src="js/drawer.js"></script>
+</body>
+</html>

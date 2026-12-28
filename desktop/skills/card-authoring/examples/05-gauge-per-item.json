@@ -1,0 +1,31 @@
+{
+  "spec": "newtab-card-pack/2",
+  "name": "环形仪表 · 一组数据一组环（perItem 示例）",
+  "author": "示例",
+  "cards": [
+    {
+      "type": "gauge-per-item-demo",
+      "name": "分盘活动时间",
+      "desc": "每块盘一个环：圈 = 该盘活动时间占比，圈中间的数字 = 该盘实时读取速度",
+      "emoji": "💿",
+      "size": [6, 4],
+      "minSize": [4, 3],
+      "widget": "gauge",
+      "source": { "path": "diskio.disks" },
+      "view": {
+        "perItem": true,
+        "name": "{name}",
+        "max": 6,
+        "ring": "active_pct",
+        "ringMax": 100,
+        "ringColor": { "by": "active_pct", "mode": "load" },
+        "value": "read_mbps",
+        "format": { "fn": "num", "decimals": 1 },
+        "unit": "MB/s",
+        "label": "读",
+        "foot": ["写 {write_mbps}"],
+        "badge": "{__count} 块盘"
+      }
+    }
+  ]
+}

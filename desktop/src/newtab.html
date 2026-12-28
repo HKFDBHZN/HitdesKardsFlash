@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>HitdesKardsFlash</title>
+<link rel="stylesheet" href="css/app.css" />
+<!-- 必须在 body 之前：CSS 靠 html[data-nt-mode] 决定画不画整页背景。
+     MV3 扩展页禁止内联脚本，所以这段是外部文件（在扩展里等于什么都不做）。 -->
+<script src="js/shell-mode.js"></script>
+</head>
+<body>
+  <!-- 背景层 -->
+  <div class="bg-layer" id="bgLayer"></div>
+
+  <!-- 顶栏 -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-dot" id="bridgeDot"></span>
+        <span class="brand-name">HitdesKardsFlash</span>
+        <span class="brand-sub" id="bridgeState">连接中…</span>
+      </div>
+    </div>
+    <div class="topbar-mid">
+      <div class="clock" id="clock">--:--</div>
+      <div class="clock-sub" id="clockSub"></div>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn tb-btn-icon" id="btnTheme" title="切换日间 / 夜间（右键打开外观设置）">
+        <svg class="theme-ico" id="themeIco" viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg>
+      </button>
+      <button class="tb-btn" id="btnRefresh" title="立即刷新数据">刷新</button>
+      <button class="tb-btn" id="btnAdd" title="添加卡片">添加卡片</button>
+      <button class="tb-btn" id="btnEdit" title="拖动 / 缩放 / 编辑卡片">编辑布局</button>
+      <button class="tb-btn tb-btn-ghost" id="btnAppearance" title="外观设置：日间 / 夜间 · 配色 · 个性化背景 · 磨砂 · 液态玻璃">外观</button>
+      <button class="tb-btn tb-btn-ghost" id="btnBackup" title="导出 / 导入个人页面（换机迁移）">备份</button>
+      <button class="tb-btn tb-btn-ghost" id="btnSettings" title="设置">设置</button>
+    </div>
+  </header>
+
+  <!-- 布局模式提示条 -->
+  <div class="edit-hint" id="editHint" hidden>
+    <span>编辑模式：拖动卡片移动 · 右下角手柄缩放 · 齿轮改内容 · × 删除 · 鼠标贴到屏幕最上方出顶栏</span>
+    <button class="tb-btn tb-btn-sm" id="btnReset">清空所有卡片</button>
+    <button class="tb-btn tb-btn-sm tb-btn-primary" id="btnDone">完成</button>
+  </div>
+
+  <!-- 卡片网格 -->
+  <main class="grid-wrap">
+    <div class="grid" id="grid"></div>
+
+    <!-- 空页面引导：框架不预置任何卡片，第一次打开就是这里 -->
+    <div class="empty-guide" id="emptyGuide" hidden>
+      <div class="empty-guide-ico">▦</div>
+      <div class="empty-guide-title">页面还是空的</div>
+      <div class="empty-guide-text">
+        这个扩展只提供框架（网格 + 卡片类型 + 设置面板），不预置任何卡片。<br />
+        你可以一张张加，也可以直接导入一个卡片包。
+      </div>
+      <div class="empty-guide-btns">
+        <button class="tb-btn tb-btn-primary" id="guideAdd">添加卡片</button>
+        <button class="tb-btn" id="guidePack">导入卡片包</button>
+        <button class="tb-btn tb-btn-ghost" id="guideSample">看示例卡片包</button>
+      </div>
+      <div class="empty-guide-hint">
+        下一步：点右上角「设置」填数据桥地址；想换配色 / 加自己的背景图，点「外观」；从旧电脑迁移就点「备份」导入 .json。
+      </div>
+    </div>
+  </main>
+
+  <!-- 空状态 / 错误横幅 -->
+  <div class="banner" id="banner" hidden>
+    <div class="banner-icon">!</div>
+    <div class="banner-body">
+      <div class="banner-title" id="bannerTitle">无法连接本地监控桥</div>
+      <div class="banner-text" id="bannerText"></div>
+    </div>
+    <button class="tb-btn tb-btn-sm" id="bannerRetry">重试</button>
+  </div>
+
+  <!-- 模态层 -->
+  <div class="modal-mask" id="modalMask" hidden>
+    <div class="modal" id="modal">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">设置</div>
+        <button class="modal-close" id="modalClose">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="js/endpoints.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/bind.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/bridge.js"></script>
+  <script src="js/favicon.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/stack.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/cardpack.js"></script>
+  <script src="js/cards-custom.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/desktop-layer.js"></script>
+  <!-- 注意：以前这里还加载 js/pin-drop.js（把快捷方式拖进来钉成磁贴）。
+       「快捷图标」卡片已从内置卡片里移除，拖放磁贴一并去掉。 -->
+</body>
+</html>

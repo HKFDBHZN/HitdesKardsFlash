@@ -1,0 +1,92 @@
+{
+  "spec": "newtab-card-pack/2",
+  "name": "示例：基础展示（无动作）",
+  "author": "卡片编写 skill",
+  "cards": [
+    {
+      "type": "demo-boot-time",
+      "name": "开机多久了",
+      "desc": "大字卡片：一个数值 + 单位 + 说明（widget=value）",
+      "emoji": "⏱",
+      "size": [3, 3],
+      "minSize": [2, 2],
+      "widget": "value",
+      "source": { "path": "system" },
+      "view": {
+        "value": "uptime_s",
+        "format": { "fn": "dur" },
+        "label": "已连续运行",
+        "badge": "{hostname}"
+      }
+    },
+    {
+      "type": "demo-host-kv",
+      "name": "主机概况",
+      "desc": "键值网格（widget=kv），字段可以在卡片设置里增删（params）",
+      "emoji": "🖥",
+      "size": [6, 3],
+      "minSize": [3, 2],
+      "widget": "kv",
+      "source": { "path": "system" },
+      "params": [
+        { "key": "fields", "label": "显示哪些字段（逗号分隔）", "type": "text", "default": "hostname,os,cpu_cores,mem_total_mb" }
+      ],
+      "view": {
+        "fields": [
+          { "label": "主机名", "path": "hostname" },
+          { "label": "系统", "path": "os" },
+          { "label": "核心数", "path": "cpu_cores" },
+          { "label": "内存", "path": "mem_total_mb", "format": { "fn": "mb" } }
+        ],
+        "badge": "{hostname}"
+      }
+    },
+    {
+      "type": "demo-disks",
+      "name": "磁盘占用",
+      "desc": "带进度条与按负载变色的列表（widget=bars）",
+      "emoji": "💾",
+      "size": [6, 4],
+      "minSize": [3, 2],
+      "widget": "bars",
+      "source": {
+        "path": "disks",
+        "filterBy": { "config": "onlyFull", "path": "percent" }
+      },
+      "params": [
+        { "key": "onlyFull", "label": "只显示超过 50% 的", "type": "bool", "default": false }
+      ],
+      "view": {
+        "key": "device",
+        "primary": "{device}",
+        "secondary": "{fstype}  {label}",
+        "value": "percent",
+        "format": { "fn": "num", "decimals": 1, "suffix": "%" },
+        "bar": { "value": "percent", "max": 100 },
+        "color": { "by": "percent", "mode": "load" },
+        "tags": [{ "text": "余 {free_gb} GB" }],
+        "badge": "{__count} 个卷"
+      }
+    },
+    {
+      "type": "demo-services",
+      "name": "服务/端口",
+      "desc": "带状态灯的列表（widget=status）",
+      "emoji": "🔌",
+      "size": [6, 4],
+      "minSize": [3, 2],
+      "widget": "status",
+      "source": { "path": "mc_ports" },
+      "view": {
+        "key": "name",
+        "primary": "{name}",
+        "secondary": "{host}:{port}",
+        "value": "latency_ms",
+        "format": { "fn": "fixed", "decimals": 1, "suffix": " ms" },
+        "status": { "path": "state", "okWhen": "up" },
+        "color": { "by": "state", "map": { "up": "ok", "down": "bad" } },
+        "badge": "{__count} 个端口"
+      }
+    }
+  ]
+}

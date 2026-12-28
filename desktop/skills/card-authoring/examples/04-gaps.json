@@ -1,0 +1,117 @@
+{
+  "spec": "newtab-card-pack/2",
+  "name": "v1.8.1 新能力示例（activeWhen / optionsFrom / null / soft / align）",
+  "cards": [
+    {
+      "type": "gap-devices",
+      "name": "设备（置灰 + 当前高亮）",
+      "emoji": "🖱",
+      "widget": "list",
+      "source": { "path": "devicehub.devices" },
+      "size": [6, 4],
+      "view": {
+        "key": "id",
+        "primary": "{name}",
+        "secondary": "{vendor} · {kind}",
+        "value": "battery_pct",
+        "format": { "suffix": "%" },
+        "status": { "path": "online", "okWhen": true },
+        "rowActions": [
+          {
+            "id": "use",
+            "label": "设为当前",
+            "desc": "把这一台切成当前设备",
+            "method": "POST",
+            "url": "{origin}/api/ext/devicehub/active",
+            "body": "{\"deviceId\":\"{id}\"}",
+            "disabledWhen": { "path": "online", "equals": true },
+            "activeWhen": { "path": "id", "equals": "{devicehub.activeId}" },
+            "refresh": "soft"
+          }
+        ]
+      }
+    },
+    {
+      "type": "gap-keymap",
+      "name": "改键（选项来自数据）",
+      "emoji": "⌨",
+      "widget": "kv",
+      "source": { "path": "devicehub.active_device" },
+      "size": [6, 4],
+      "view": {
+        "fields": [
+          { "label": "设备", "path": "name" },
+          { "label": "电量", "path": "battery_pct", "format": { "suffix": "%" } }
+        ],
+        "controls": [
+          {
+            "id": "fn",
+            "type": "select",
+            "label": "功能",
+            "optionsFrom": "devicehub.active_device.key_fn_catalog",
+            "action": {
+              "id": "setFn",
+              "label": "功能",
+              "method": "POST",
+              "url": "{origin}/api/ext/devicehub/cmd",
+              "body": "{\"cmd\":\"keymap\",\"params\":{\"fn\":\"{value}\"}}",
+              "refresh": "soft"
+            }
+          }
+        ],
+        "note": "下拉里的选项是设备自己上报的功能表，换一台设备会跟着变"
+      }
+    },
+    {
+      "type": "gap-battery-alert",
+      "name": "低电量提醒（null 不算低）",
+      "emoji": "🔋",
+      "widget": "list",
+      "source": { "path": "devicehub.devices" },
+      "size": [6, 3],
+      "view": {
+        "key": "id",
+        "primary": "{name}",
+        "value": "battery_pct",
+        "format": { "suffix": "%" },
+        "rowActions": [
+          {
+            "id": "nag",
+            "label": "催一下",
+            "method": "GET",
+            "url": "{origin}/api/ext/devicehub",
+            "disabledWhen": { "path": "battery_pct", "lte": 20, "null": "pass" },
+            "refresh": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "gap-table",
+      "name": "设备表（数字右对齐）",
+      "emoji": "📋",
+      "widget": "table",
+      "source": { "path": "devicehub.devices" },
+      "size": [8, 4],
+      "view": {
+        "key": "id",
+        "columns": [
+          { "key": "name", "label": "设备", "width": 120 },
+          { "key": "kind", "label": "类型", "width": 70 },
+          { "key": "battery_pct", "label": "电量", "width": 56, "format": { "suffix": "%" }, "align": "right" },
+          { "key": "dpi", "label": "DPI", "width": 56, "align": "right" }
+        ]
+      }
+    },
+    {
+      "type": "gap-log",
+      "name": "命令日志（空态）",
+      "emoji": "📜",
+      "widget": "text",
+      "source": { "path": "devicehub.last_error" },
+      "size": [6, 3],
+      "emptyText": "还没有失败的命令",
+      "view": { "lines": "devicehub.last_error", "max": 6 }
+    }
+  ]
+}

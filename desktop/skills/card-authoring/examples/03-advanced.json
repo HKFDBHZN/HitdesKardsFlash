@@ -1,0 +1,189 @@
+{
+  "spec": "newtab-card-pack/2",
+  "name": "进阶示例：行内按钮 / 控件 / 表单 / 表格",
+  "author": "HitdesKardsFlash",
+  "cards": [
+    {
+      "type": "kit-devices",
+      "name": "设备列表（每行都有按钮）",
+      "widget": "list",
+      "emoji": "🖱️",
+      "source": { "path": "devicehub.devices" },
+      "view": {
+        "key": "id",
+        "primary": "{name}",
+        "secondary": "{vendor} · {kind}",
+        "value": "{battery_pct}",
+        "format": { "suffix": "%" },
+        "status": { "path": "online" },
+        "selectedPath": "devicehub.active_device.id",
+        "rowActions": [
+          {
+            "id": "active",
+            "label": "设为主设备",
+            "method": "POST",
+            "url": "{origin}/api/ext/devicehub/active",
+            "body": "{\"deviceId\":\"{id}\"}",
+            "disabledWhen": { "path": "online", "equals": false },
+            "okText": "已设为主设备",
+            "refresh": "bridge"
+          },
+          {
+            "id": "dpi-up",
+            "label": "+DPI",
+            "method": "POST",
+            "url": "{origin}/api/ext/devicehub/cmd",
+            "body": "{\"cmd\":\"dpi-up\",\"deviceId\":\"{id}\"}",
+            "when": { "path": "online", "equals": true },
+            "errText": "调 DPI 失败"
+          }
+        ]
+      },
+      "size": [6, 5]
+    },
+    {
+      "type": "kit-rgb",
+      "name": "灯效（滑杆 + 开关 + 表单）",
+      "widget": "kv",
+      "emoji": "🌈",
+      "source": { "path": "devicehub.active_device.rgb" },
+      "view": {
+        "fields": [
+          { "label": "模式", "path": "mode" },
+          { "label": "颜色", "path": "color" }
+        ],
+        "controls": [
+          {
+            "id": "brightness",
+            "type": "slider",
+            "label": "亮度",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "suffix": "%",
+            "valueFrom": "brightness",
+            "submitOn": "change",
+            "action": {
+              "id": "rgb-brightness",
+              "label": "设置亮度",
+              "method": "POST",
+              "url": "{origin}/api/ext/devicehub/cmd",
+              "body": "{\"cmd\":\"rgb-brightness\",\"params\":{\"value\":{value}}}",
+              "toastFrom": "message",
+              "errorFrom": "error"
+            }
+          },
+          {
+            "id": "enabled",
+            "type": "switch",
+            "label": "灯效",
+            "valueFrom": "enabled",
+            "action": {
+              "id": "rgb-toggle",
+              "label": "开关灯效",
+              "method": "POST",
+              "url": "{origin}/api/ext/devicehub/cmd",
+              "body": "{\"cmd\":\"rgb-enabled\",\"params\":{\"value\":{value}}}"
+            }
+          },
+          {
+            "id": "color",
+            "type": "color",
+            "label": "颜色",
+            "valueFrom": "color",
+            "action": {
+              "id": "rgb-color",
+              "label": "改颜色",
+              "method": "POST",
+              "url": "{origin}/api/ext/devicehub/cmd",
+              "body": "{\"cmd\":\"rgb-color\",\"params\":{\"color\":\"{value}\"}}"
+            }
+          }
+        ],
+        "form": {
+          "fields": ["brightness", "color"],
+          "required": ["brightness"],
+          "submit": {
+            "label": "一起应用",
+            "method": "POST",
+            "url": "{origin}/api/ext/devicehub/cmd",
+            "body": "{\"cmd\":\"rgb-apply\",\"params\":{\"brightness\":{brightness},\"color\":\"{color}\"}}",
+            "okText": "灯效已应用"
+          }
+        }
+      },
+      "size": [5, 5]
+    },
+    {
+      "type": "kit-table",
+      "name": "设备表格（行内下拉改档位）",
+      "widget": "table",
+      "emoji": "📋",
+      "source": { "path": "devicehub.devices" },
+      "view": {
+        "key": "id",
+        "columns": [
+          { "key": "name", "label": "设备", "width": 110 },
+          { "key": "battery_pct", "label": "电量", "width": 56, "format": { "suffix": "%" }, "align": "right" },
+          {
+            "key": "profile_slot",
+            "label": "档位",
+            "width": 96,
+            "control": {
+              "id": "slot",
+              "type": "select",
+              "valueFrom": "profile_slot",
+              "options": [[1, "档 1"], [2, "档 2"], [3, "档 3"], [4, "档 4"], [5, "档 5"]],
+              "action": {
+                "id": "slot-set",
+                "label": "切档位",
+                "method": "POST",
+                "url": "{origin}/api/ext/devicehub/cmd",
+                "body": "{\"cmd\":\"profile\",\"deviceId\":\"{id}\",\"params\":{\"slot\":{value}}}",
+                "okText": "档位已切换"
+              }
+            }
+          }
+        ],
+        "rowActions": [
+          {
+            "id": "row-active",
+            "label": "选中",
+            "method": "POST",
+            "url": "{origin}/api/ext/devicehub/active",
+            "body": "{\"deviceId\":\"{id}\"}"
+          }
+        ]
+      },
+      "size": [7, 4]
+    },
+    {
+      "type": "kit-sections",
+      "name": "分区示例（上面列表，下面一排按钮）",
+      "widget": "list",
+      "emoji": "🧩",
+      "source": { "path": "health.checks" },
+      "view": { "key": "name", "primary": "{name}", "value": "{status}" },
+      "sections": [
+        {
+          "widget": "list",
+          "source": { "path": "health.checks" },
+          "view": { "key": "name", "primary": "{name}", "secondary": "{status}" }
+        },
+        {
+          "widget": "actions",
+          "actions": [
+            {
+              "id": "health-scan",
+              "label": "重新体检",
+              "method": "GET",
+              "url": "{origin}/api/ext/health",
+              "refresh": "bridge"
+            }
+          ]
+        }
+      ],
+      "size": [5, 5]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# build output
+desktop/dist/
+desktop/build/
+
+# app runtime data (user config / wallpapers / shortcuts / caches)
+desktop/data/
+desktop/data-*/
+**/data/scratch*/
+**/data/userdata*/
+**/data/browser-profile*/
+
+# logs / traces / diagnostics
+*.log
+desktop/logs/
+desktop/trace.txt
+browser-test.txt
+deadzone.txt
+hitmap.txt
+
+# screenshots / captures produced by probes
+shot-*.png
+**/shot-*.png
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp

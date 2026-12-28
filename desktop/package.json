@@ -1,0 +1,20 @@
+{
+  "name": "hitdeskardsflash",
+  "productName": "HitdesKardsFlash",
+  "version": "1.8.3",
+  "private": true,
+  "description": "HitdesKardsFlash —— 把新标签页监控台搬到 Windows 桌面：卡片可摆放、可堆叠、滚轮切换，保留 JSON 卡片包导入。",
+  "main": "electron/main.js",
+  "author": "HitdesKardsFlash",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "node tools/build-portable.js"
+  },
+  "devDependencies": {
+    "electron": "^45.1.0"
+  },
+  "dependencies": {
+    "koffi": "^3.3.5"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "spec": "newtab-card-pack/2",
+  "name": "示例：带动作的控制面板",
+  "author": "卡片编写 skill",
+  "cards": [
+    {
+      "type": "demo-controls",
+      "name": "控制台（动作）",
+      "desc": "点按钮直接向数据源发请求：GET / POST / 确认 / 条件禁用都在这里",
+      "emoji": "🎛",
+      "size": [4, 2],
+      "minSize": [3, 2],
+      "widget": "actions",
+      "source": { "path": "system" },
+      "view": {
+        "fields": [
+          { "label": "主机", "path": "hostname" },
+          { "label": "负载", "path": "load_avg_1", "format": { "fn": "fixed", "decimals": 2 } }
+        ],
+        "note": "只允许同一个数据源下的地址，不会把请求发到别处",
+        "badge": "动作"
+      },
+      "actions": [
+        {
+          "id": "health",
+          "label": "探一下",
+          "desc": "GET 一次总览接口，确认后端还活着",
+          "method": "GET",
+          "url": "{origin}/api/ext/overview",
+          "okText": "后端正常",
+          "errText": "后端不通",
+          "timeoutMs": 4000
+        },
+        {
+          "id": "reload-now",
+          "label": "刷新数据",
+          "desc": "动作成功后顺带把卡片数据拉一遍",
+          "method": "GET",
+          "url": "{origin}/api/ext/overview",
+          "refresh": "bridge",
+          "okText": "已刷新"
+        },
+        {
+          "id": "restart-svc",
+          "label": "重启服务",
+          "desc": "破坏性操作要先确认",
+          "method": "POST",
+          "url": "/api/ext/action",
+          "body": "{\"cmd\":\"restart\",\"host\":\"{hostname}\"}",
+          "confirm": "真的要重启服务吗？",
+          "okText": "重启已下发",
+          "errText": "重启失败",
+          "pendingText": "下发中…",
+          "timeoutMs": 10000
+        },
+        {
+          "id": "only-when-ok",
+          "label": "只在负载高时出现",
+          "desc": "when 不满足时按钮直接藏起来",
+          "method": "GET",
+          "url": "/api/ext/overview",
+          "when": { "path": "load_avg_1", "gte": 8 }
+        },
+        {
+          "id": "only-when-idle",
+          "label": "只在空闲时能点",
+          "desc": "disabledWhen 不满足时按钮变灰",
+          "method": "GET",
+          "url": "/api/ext/overview",
+          "disabledWhen": { "path": "load_avg_1", "lte": 2 }
+        }
+      ]
+    },
+    {
+      "type": "demo-kv-with-actions",
+      "name": "键值 + 动作",
+      "desc": "任意现有 widget 加 view.actions:true 就能在底部挂一排按钮",
+      "emoji": "🧩",
+      "size": [6, 3],
+      "minSize": [3, 2],
+      "widget": "kv",
+      "source": { "path": "system" },
+      "view": {
+        "fields": [{ "label": "主机", "path": "hostname" }],
+        "actions": true
+      },
+      "actions": [
+        {
+          "id": "ping-host",
+          "label": "测一下",
+          "method": "GET",
+          "url": "{origin}/api/ext/overview",
+          "okText": "通了"
+        }
+      ]
+    }
+  ]
+}

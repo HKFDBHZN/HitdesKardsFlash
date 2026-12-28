@@ -1,0 +1,72 @@
+{
+  "spec": "newtab-card-pack/2",
+  "name": "v1.8.2 新能力示例（optionsFrom 映射 / actionsFrom / refresh.paths / number 参数）",
+  "cards": [
+    {
+      "type": "gap2-polling",
+      "name": "报告率（数据驱动按钮组）",
+      "emoji": "⏱",
+      "widget": "actions",
+      "source": { "path": "devicehub.active_device" },
+      "size": [6, 2],
+      "actionsFrom": {
+        "id": "hz",
+        "path": "devicehub.active_device.polling_supported",
+        "label": "{value} Hz",
+        "method": "POST",
+        "url": "{origin}/api/ext/devicehub/cmd",
+        "body": "{\"cmd\":\"set.polling\",\"args\":{\"hz\":{value}}}",
+        "activeWhen": { "path": "polling_hz", "equals": "{value}" },
+        "refresh": { "mode": "bridge", "paths": ["devicehub.active_device"] }
+      }
+    },
+    {
+      "type": "gap2-profile-slot",
+      "name": "配置槽（业务对象映射）",
+      "emoji": "🎚",
+      "widget": "kv",
+      "source": { "path": "devicehub.active_device" },
+      "size": [6, 4],
+      "view": {
+        "fields": [
+          { "label": "设备", "path": "name" },
+          { "label": "当前档位", "path": "profile_slot" }
+        ],
+        "controls": [
+          {
+            "id": "slot",
+            "type": "select",
+            "label": "配置槽",
+            "optionsFrom": { "path": "devicehub.active_device.profiles", "value": "slot", "label": "name" },
+            "action": {
+              "id": "setSlot",
+              "label": "槽",
+              "method": "POST",
+              "url": "{origin}/api/ext/devicehub/cmd",
+              "body": "{\"cmd\":\"profile\",\"params\":{\"slot\":{value}}}",
+              "refresh": "soft"
+            }
+          }
+        ],
+        "note": "槽位是设备上报的业务对象数组，用 value/label 映射，设备只有 2 槽时就只出 2 项"
+      }
+    },
+    {
+      "type": "gap2-battery-threshold",
+      "name": "电量（阈值可调）",
+      "emoji": "🔋",
+      "widget": "value",
+      "source": { "path": "devicehub.active_device.battery_pct" },
+      "size": [4, 3],
+      "params": [
+        { "key": "threshold", "label": "低电量阈值", "type": "number", "min": 0, "max": 100, "step": 5, "default": 20, "suffix": "%" }
+      ],
+      "config": { "threshold": 20 },
+      "view": {
+        "value": "devicehub.active_device.battery_pct",
+        "format": { "suffix": "%" },
+        "label": "当前电量"
+      }
+    }
+  ]
+}
