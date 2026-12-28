@@ -1483,7 +1483,7 @@ function findShortcutForProbe() {
   const roots = [
     path.join(process.env.ProgramData || "C:\\ProgramData", "Microsoft\\Windows\\Start Menu\\Programs"),
     path.join(process.env.PUBLIC || "C:\\Users\\Public", "Desktop"),
-    path.join(process.env.USERPROFILE || "C:\\Users\\43397", "Desktop")
+    path.join(process.env.USERPROFILE || require("node:os").homedir(), "Desktop")
   ];
   for (const root of roots) {
     const hit = findFileRec(root, ".lnk", 3);
